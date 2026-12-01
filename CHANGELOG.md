@@ -3,8 +3,8 @@
 ## Unreleased
 
 - Strip non-runtime symbols from Linux Release packages before DuckDB metadata
-  is appended, and reject gzip packages that exceed the built-in HTTP client's
-  100 MiB download limit. Readers, writers and runtime symbols are preserved.
+  is appended to reduce gzip downloads below the built-in HTTP client's 100 MiB
+  limit. Readers, writers and runtime symbols are preserved.
 
 ## 0.2.2 - 2026-11-27
 
