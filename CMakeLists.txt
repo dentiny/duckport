@@ -127,6 +127,13 @@ list(APPEND EXTENSION_SOURCES src/source/readers/courtlistener.cpp)
 list(APPEND EXTENSION_SOURCES src/source/readers/arxiv.cpp)
 build_static_extension(${TARGET_NAME} ${EXTENSION_SOURCES})
 build_loadable_extension(${TARGET_NAME} " " ${EXTENSION_SOURCES})
+# Strip at link time, before DuckDB appends its metadata/signature footer. Linux
+# packages otherwise retain large Rust symbol tables and exceed the built-in
+# HTTP client's 100 MiB download limit. Dynamic symbols are preserved.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_link_options(duckport_loadable_extension PRIVATE
+                      "$<$<CONFIG:Release>:LINKER:--strip-all>")
+endif()
 find_package(Threads REQUIRED)
 foreach(EXTENSION_TARGET duckport_extension duckport_loadable_extension)
   add_dependencies(${EXTENSION_TARGET} duckport_rust_build)

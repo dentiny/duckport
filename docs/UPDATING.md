@@ -27,6 +27,11 @@ release is the default. Cross builds require a matching DUCKPORT_RUST_TARGET (or
 Rust_CARGO_TARGET). Build macOS architectures separately. Build paths and flags
 are controlled by CMake and extension-ci-tools.
 
+Linux Release builds strip non-runtime symbols during linking, before DuckDB
+appends its metadata and signature footer, to reduce gzip downloads below the
+built-in HTTP client's 100 MiB limit. Debug and RelWithDebInfo builds retain their
+symbols.
+
 ## Source layout
 
 | Path | Responsibility |
