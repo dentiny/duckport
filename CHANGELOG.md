@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+## 0.2.3 - 2026-11-30
+
 - Strip non-runtime symbols from Linux Release packages before DuckDB metadata
   is appended to reduce gzip downloads below the built-in HTTP client's 100 MiB
   limit. Readers, writers and runtime symbols are preserved.
+- Update the locked `url` dependency from 2.5.8 to 2.5.9.
 
 ## 0.2.2 - 2026-11-27
 
