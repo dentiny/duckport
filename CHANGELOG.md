@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Strip non-runtime symbols from Linux Release packages before DuckDB metadata
+  is appended, and reject gzip packages that exceed the built-in HTTP client's
+  100 MiB download limit. Readers, writers and runtime symbols are preserved.
+
 ## 0.2.2 - 2026-11-27
 
 - Upgrade open-arrow-access from 0.21.9 to the published 0.22.2 release,
