@@ -4733,9 +4733,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-sink-core"
-version = "0.6.5"
+version = "0.6.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08fc7763f421829793b3dc74cb1dc63436f7c88a11cc6ae57b1f19194d91ba3e"
+checksum = "1bc98f834c2dddf433b839c8e9f1ab86e714cc5c82b12a51bc744fcf06d78557"
 dependencies = [
  "arrow-array",
  "arrow-schema",
