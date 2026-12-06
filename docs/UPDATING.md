@@ -80,8 +80,8 @@ captured by their handlers.
 
 ## Dependencies and verification
 
-The manifest currently selects open-arrow-access 0.22.2, open-arrow-sink 0.6.5
-and Arrow 58. Check both upstream release notes and the pinned Rust APIs when
+The manifest selects matching Arrow 59 revisions of open-arrow-access and
+open-arrow-sink, with stable Lance 15.0.0. Check both upstream release notes and the pinned Rust APIs when
 upgrading. Enable the access crate's `crawl`, `layer-limit` and
 `layer-schema-evolution` features explicitly for the scan and OAI adapters.
 Keep `default-features = false` on open-arrow-access: its default `duckdb-bundled`

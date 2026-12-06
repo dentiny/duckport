@@ -11,15 +11,15 @@ test = false
 doctest = false
 
 [dependencies]
-arrow-array = { version = "58", features = ["ffi"] }
-arrow-cast = "58"
-arrow-schema = "58"
-arrow-select = "58"
+arrow-array = { version = "59.2.0", features = ["ffi"] }
+arrow-cast = "59.2.0"
+arrow-schema = "59.2.0"
+arrow-select = "59.2.0"
 futures = "0.3"
 glob = "0.3"
 http = "1"
-iceberg-catalog-rest = "0.11"
-open-arrow-access = { version = "0.22.2", default-features = false, features = [
+iceberg-catalog-rest = { git = "https://github.com/apache/iceberg-rust.git", rev = "b879b9626754501f025516ce0f0e9535fa6fd414" }
+open-arrow-access = { git = "https://github.com/dentiny/open-arrow-access.git", rev = "5014a2620f33597ac8d9785bbed43cf2a1264247", default-features = false, features = [
     "blocking",
     "crawl",
     "layer-limit",
@@ -62,25 +62,25 @@ open-arrow-access = { version = "0.22.2", default-features = false, features = [
     "service-warc",
     "service-zenodo",
 ] }
-open-arrow-sink-core = "0.6.5"
-open-arrow-sink-iceberg = "0.6.5"
-open-arrow-sink-lance = "0.6.5"
-open-arrow-sink-layer = "0.6.5"
-open-arrow-sink-parquet = { version = "0.6.5", features = [
+open-arrow-sink-core = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7" }
+open-arrow-sink-iceberg = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7" }
+open-arrow-sink-lance = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7" }
+open-arrow-sink-layer = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7" }
+open-arrow-sink-parquet = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7", features = [
     "gzip",
     "lz4",
     "snappy",
     "zstd",
 ] }
-open-arrow-sink-storage = "0.6.5"
-opendal = { version = "0.59", default-features = false, features = [
+open-arrow-sink-storage = { git = "https://github.com/dentiny/open-arrow-sink.git", rev = "50ebf200e987c6b6243f0e95099c683456c36bb7" }
+opendal = { version = "0.59.5", default-features = false, features = [
     "auto-register-services",
     "http-transport-reqwest",
     "services-fs",
     "services-http",
     "services-s3",
 ] }
-opendal-http-transport-reqwest = "0.59"
+opendal-http-transport-reqwest = "0.59.5"
 percent-encoding = "2"
 reqwest = { version = "0.13", default-features = false, features = [
     "rustls",
