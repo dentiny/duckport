@@ -14,7 +14,7 @@ use open_arrow_sink_iceberg::{
     IcebergTableSink, OpenDalStorageFactory,
     iceberg::{self, Catalog, CatalogBuilder, TableCreation, TableIdent},
 };
-use std::{collections::HashMap, sync::Arc};
+use std::{collections::HashMap, io::Cursor, sync::Arc};
 
 pub(crate) async fn open(
     identifier: &str,
@@ -75,9 +75,11 @@ async fn load_or_create_table(
             return Err("Iceberg COPY supports create or APPEND; overwrite is unsupported".into());
         }
     }
-    let iceberg_schema = iceberg::arrow::arrow_schema_to_schema_auto_assign_ids(schema)?;
+    let catalog_input = catalog_arrow_schema(schema)?;
+    let iceberg_schema = iceberg::arrow::arrow_schema_to_schema_auto_assign_ids(&catalog_input)?;
     // Check the round trip before mutating the catalog (e.g. generated columns).
     let output = iceberg::arrow::schema_to_arrow_schema(&iceberg_schema)?;
+    let output = workspace_arrow_schema(&output)?;
     validation::validate_iceberg_schema(schema, &output)?;
     Ok(catalog
         .create_table(
@@ -106,9 +108,9 @@ pub(crate) async fn open_catalog(
     open_arrow_sink_core::validation::validate_options(&schema, &options, sink.capability())?;
     let table = load_or_create_table(catalog.as_ref(), &identifier, &schema, mode).await?;
     validation::validate_iceberg_table(&table)?;
-    let output_schema = Arc::new(iceberg::arrow::schema_to_arrow_schema(
+    let output_schema = workspace_arrow_schema(&iceberg::arrow::schema_to_arrow_schema(
         table.metadata().current_schema(),
-    )?);
+    )?)?;
     // DuckDB does not export Iceberg field IDs. Match names and types first,
     // then attach the catalog schema, including IDs and requiredness.
     validation::validate_iceberg_schema(&schema, &output_schema)?;
@@ -120,6 +122,19 @@ pub(crate) async fn open_catalog(
         schema,
         output_schema: Some(output_schema),
     })
+}
+
+// Iceberg 0.11 uses Arrow 58. IPC carries field IDs and metadata across majors.
+fn catalog_arrow_schema(schema: &Schema) -> Result<arrow_schema_iceberg::SchemaRef> {
+    let mut ipc = Vec::new();
+    arrow_ipc::writer::StreamWriter::try_new(&mut ipc, schema)?.finish()?;
+    Ok(arrow_ipc_iceberg::reader::StreamReader::try_new(Cursor::new(ipc), None)?.schema())
+}
+
+fn workspace_arrow_schema(schema: &arrow_schema_iceberg::Schema) -> Result<SchemaRef> {
+    let mut ipc = Vec::new();
+    arrow_ipc_iceberg::writer::StreamWriter::try_new(&mut ipc, schema)?.finish()?;
+    Ok(arrow_ipc::reader::StreamReader::try_new(Cursor::new(ipc), None)?.schema())
 }
 
 mod ffi;
