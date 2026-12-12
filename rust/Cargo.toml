@@ -80,7 +80,7 @@ opendal = { version = "0.59", default-features = false, features = [
     "services-http",
     "services-s3",
 ] }
-opendal-http-transport-reqwest = "0.59"
+opendal-http-transport-reqwest = "0.60"
 percent-encoding = "2"
 reqwest = { version = "0.13", default-features = false, features = [
     "rustls",
