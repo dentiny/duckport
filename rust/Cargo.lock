@@ -4568,9 +4568,9 @@ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 
 [[package]]
 name = "open-arrow-access"
-version = "0.22.2"
+version = "0.22.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec8ff527668025726b5e35a1ef8954837f51c4ab904324d95e173fd8fdd292f8"
+checksum = "96a041af0ec769de417056d0532339ab15af0295717de2cc6aa1577cb6470a6b"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -4587,9 +4587,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-core"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33686f7ca1bd48f1f3b6a9f2f3cc61637dfe34195400b40b17dbca1059c107fe"
+checksum = "f106f691a347888f40804b8b337a51ca262eb9250e1825eda6bd1ebded0635aa"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -4602,9 +4602,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-dataset"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02b93e5d377979ada60000c627e07d10a5dce94b84c571a518f4eee5cdf9b3fb"
+checksum = "e18fbce32a666c75eea71d61487f599ce9934a61516c99bdb9c915308f2d7b91"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -4619,9 +4619,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-decompression"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43cc9674488faf587509a760f60aeb30c9a3d5888aa20b075c74bd35c5d161a9"
+checksum = "e890ff00170258bb21421947d7a0126ae2942ff19e5a11583e3cd9cf3f3978a6"
 dependencies = [
  "astral-tokio-tar",
  "async-compression",
@@ -4635,9 +4635,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-file-format"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1a60aff0eb4649f75e5814511cc5fe5ea546a3ac5dc7e5ec0af2c59e4dc4ecd"
+checksum = "f6685f677b2a32ec43fc3762c049d66e64208c8cf760b8e2880da59479dc88d7"
 dependencies = [
  "arrow-array",
  "arrow-csv",
@@ -4661,9 +4661,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-layers"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b960776db269bec41d25f36c820c31922c5df39fe8d3126704be585b184601d"
+checksum = "e33b7efa1ec3e3006399c9110cc293346b0d186184e515aab77df81f9609bfa0"
 dependencies = [
  "arrow-array",
  "arrow-buffer",
@@ -4679,9 +4679,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-service"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6af06f5624fd01ade5d9ab047a79d7d0e8b077a976c90da664051ef22519e66c"
+checksum = "3b0c111e85b6ace9483904eef439cf795e64044a566482c97dd8d1769f5aa1e9"
 dependencies = [
  "arrow-array",
  "arrow-cast",
@@ -4717,9 +4717,9 @@ dependencies = [
 
 [[package]]
 name = "open-arrow-access-storage"
-version = "0.22.2"
+version = "0.22.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e934ecf06198171480c37d1542457074dc599dd26d0945980e124dd4ac8d909"
+checksum = "acd09531c623bd373a492638ab8d9e866d2e67a58cc2bb5f22e8644aa5effe7a"
 dependencies = [
  "futures",
  "http",
