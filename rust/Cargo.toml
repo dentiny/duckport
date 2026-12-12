@@ -73,7 +73,7 @@ open-arrow-sink-parquet = { version = "0.6.5", features = [
     "zstd",
 ] }
 open-arrow-sink-storage = "0.6.5"
-opendal = { version = "0.59", default-features = false, features = [
+opendal = { version = "0.60", default-features = false, features = [
     "auto-register-services",
     "http-transport-reqwest",
     "services-fs",
